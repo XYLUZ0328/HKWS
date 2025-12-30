@@ -1,12 +1,51 @@
 <!DOCTYPE html>
-<html>
-<head><title>安卓设置快捷入口</title></head>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安卓设置快捷入口</title>
+    <style>
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
 <body>
-  <h3>安卓系统设置直达</h3>
-  <a href="intent:#Intent;action=android.settings.SETTINGS;end">设置主页</a><br>
-  <a href="intent:#Intent;action=android.settings.WIFI_SETTINGS;end">Wi-Fi设置</a><br>
-  <a href="intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end">蓝牙设置</a><br>
-  <a href="intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end">显示设置</a><br>
-  <a href="intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end">应用管理</a>
+    <h3>安卓系统设置直达（修复ERR_UNKNOWN_URL_SCHEME）</h3>
+    
+    <!-- 用按钮+JS触发，而非直接a标签 -->
+    <button onclick="openSystemSettings('SETTINGS')">打开设置主页</button>
+    <button onclick="openSystemSettings('WIFI_SETTINGS')">打开Wi-Fi设置</button>
+    <button onclick="openSystemSettings('BLUETOOTH_SETTINGS')">打开蓝牙设置</button>
+
+    <script>
+        // 核心：通过JS创建隐藏的a标签并模拟点击，绕过浏览器协议检测
+        function openSystemSettings(settingsType) {
+            try {
+                // 拼接标准Intent协议
+                const intentUrl = `intent:#Intent;action=android.settings.${settingsType};end`;
+                
+                // 创建隐藏的a标签
+                const link = document.createElement('a');
+                link.href = intentUrl;
+                link.style.display = 'none';
+                document.body.appendChild(link);
+                
+                // 模拟点击（关键：JS触发而非用户直接点击）
+                link.click();
+                document.body.removeChild(link);
+            } catch (e) {
+                alert('跳转失败，请手动打开设置！');
+                console.error('跳转错误：', e);
+            }
+        }
+    </script>
 </body>
 </html>
