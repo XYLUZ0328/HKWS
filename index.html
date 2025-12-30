@@ -3,47 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>安卓设置快捷入口</title>
+    <title>Via浏览器-设置跳转</title>
     <style>
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            margin: 10px;
-            background: #007bff;
+        .btn {
+            padding: 8px 16px;
+            margin: 8px 0;
+            background: #2f88ff;
             color: white;
             border: none;
-            border-radius: 5px;
-            cursor: pointer;
+            border-radius: 4px;
+            font-size: 15px;
         }
     </style>
 </head>
 <body>
-    <h3>安卓系统设置直达（修复ERR_UNKNOWN_URL_SCHEME）</h3>
-    
-    <!-- 用按钮+JS触发，而非直接a标签 -->
-    <button onclick="openSystemSettings('SETTINGS')">打开设置主页</button>
-    <button onclick="openSystemSettings('WIFI_SETTINGS')">打开Wi-Fi设置</button>
-    <button onclick="openSystemSettings('BLUETOOTH_SETTINGS')">打开蓝牙设置</button>
+    <h4>Via浏览器-系统设置直达</h4>
+    <!-- Via适配：直接用最简单的JS跳转，无DOM操作 -->
+    <button class="btn" onclick="openSettings('SETTINGS')">设置主页</button>
+    <button class="btn" onclick="openSettings('WIFI_SETTINGS')">Wi-Fi设置</button>
+    <button class="btn" onclick="openSettings('BLUETOOTH_SETTINGS')">蓝牙设置</button>
 
     <script>
-        // 核心：通过JS创建隐藏的a标签并模拟点击，绕过浏览器协议检测
-        function openSystemSettings(settingsType) {
+        // Via专用：简化跳转逻辑，直接赋值location.href
+        function openSettings(type) {
             try {
-                // 拼接标准Intent协议
-                const intentUrl = `intent:#Intent;action=android.settings.${settingsType};end`;
-                
-                // 创建隐藏的a标签
-                const link = document.createElement('a');
-                link.href = intentUrl;
-                link.style.display = 'none';
-                document.body.appendChild(link);
-                
-                // 模拟点击（关键：JS触发而非用户直接点击）
-                link.click();
-                document.body.removeChild(link);
+                // 核心：直接修改地址栏，跳过DOM模拟点击（Via对DOM操作支持弱）
+                window.location.href = `intent:#Intent;action=android.settings.${type};end`;
             } catch (e) {
-                alert('跳转失败，请手动打开设置！');
-                console.error('跳转错误：', e);
+                alert('Via跳转失败！\n请手动打开系统设置，或换Chrome浏览器尝试');
             }
         }
     </script>
